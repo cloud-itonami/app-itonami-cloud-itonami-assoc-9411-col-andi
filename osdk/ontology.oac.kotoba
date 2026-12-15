@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-col-andi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.andiindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-col-andi")
+  (:iri-base "https://itonami.cloud/ns/andi-industry-rule-catalog#")
+
+  (class :andi-industry-rule-catalog/AndiRegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/ruleId)
+    (:required [:andi-industry-rule-catalog/ruleId :andi-industry-rule-catalog/ruleCode :andi-industry-rule-catalog/ruleTitle :andi-industry-rule-catalog/ruleCategory :andi-industry-rule-catalog/effectiveDate :andi-industry-rule-catalog/revisionCount :andi-industry-rule-catalog/isActive :andi-industry-rule-catalog/memberId :andi-industry-rule-catalog/factId])
+    (:invariant "A rule must have at least one approved revision before its isActive property can be set to true.")
+    (:meaning "Governs the state transitions of a regulatory rule from draft through approval to active or retired."))
+
+  (class :andi-industry-rule-catalog/AndiMemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/memberId)
+    (:required [:andi-industry-rule-catalog/memberId :andi-industry-rule-catalog/legalName :andi-industry-rule-catalog/nitNumber :andi-industry-rule-catalog/membershipTier :andi-industry-rule-catalog/joinedDate :andi-industry-rule-catalog/sectorCode :andi-industry-rule-catalog/complianceStatus])
+    (:invariant "A member's complianceStatus cannot be 'compliant' if any unresolved fact with severityLevel >= 2 exists.")
+    (:meaning "Tracks and constrains the compliance status of a member organization based on recorded compliance facts."))
+
+  (class :andi-industry-rule-catalog/AndiComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/factId)
+    (:required [:andi-industry-rule-catalog/factId :andi-industry-rule-catalog/factType :andi-industry-rule-catalog/factDescription :andi-industry-rule-catalog/occurredAt :andi-industry-rule-catalog/severityLevel :andi-industry-rule-catalog/isResolved :andi-industry-rule-catalog/evidenceHash :andi-industry-rule-catalog/memberId])
+    (:invariant "Each ledger entry's previousStateHash must match the currentHash of the immediately preceding entry, or be null for the genesis entry.")
+    (:meaning "Ensures the append-only integrity of the audit ledger through hash chaining."))
+
+  (class :andi-industry-rule-catalog/AndiAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/ledgerEntryId)
+    (:required [:andi-industry-rule-catalog/ledgerEntryId :andi-industry-rule-catalog/actionType :andi-industry-rule-catalog/actorId :andi-industry-rule-catalog/recordedAt :andi-industry-rule-catalog/previousStateHash :andi-industry-rule-catalog/currentHash :andi-industry-rule-catalog/isImmutable])
+    (:invariant "A sector's parentSectorId must either be null (root sector) or reference an existing sector with a strictly higher level in the hierarchy.")
+    (:meaning "Maintains the ISIC-aligned hierarchical structure of sector classifications."))
+
+  (class :andi-industry-rule-catalog/AndiSectorClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/sectorId)
+    (:required [:andi-industry-rule-catalog/sectorId :andi-industry-rule-catalog/isicCode :andi-industry-rule-catalog/sectorName :andi-industry-rule-catalog/parentSectorId :andi-industry-rule-catalog/memberCount :andi-industry-rule-catalog/isActive :andi-industry-rule-catalog/memberId])
+    (:invariant "Once a RuleRevision's approvedAt is non-null, its diffHash and changeSummary properties are frozen and cannot be altered.")
+    (:meaning "Guarantees that approved rule revisions cannot be modified after formal approval."))
+
+  (class :andi-industry-rule-catalog/AndiRuleRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:andi-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :andi-industry-rule-catalog/revisionId)
+    (:required [:andi-industry-rule-catalog/revisionId :andi-industry-rule-catalog/revisionNumber :andi-industry-rule-catalog/changeSummary :andi-industry-rule-catalog/approvedAt :andi-industry-rule-catalog/diffHash :andi-industry-rule-catalog/isDraft :andi-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A specific revision of a regulatory rule, tracking changes, rationale, and approval history."))
+
+  (relation :andi-industry-rule-catalog/memberSubjectToRule
+    (:from :andi-industry-rule-catalog/AndiMemberOrganization)
+    (:to :andi-industry-rule-catalog/AndiRegulatoryRule)
+    (:foreign-key :andi-industry-rule-catalog/memberId))
+
+  (relation :andi-industry-rule-catalog/complianceFactConcernsRule
+    (:from :andi-industry-rule-catalog/AndiComplianceFact)
+    (:to :andi-industry-rule-catalog/AndiRegulatoryRule)
+    (:foreign-key :andi-industry-rule-catalog/factId))
+
+  (relation :andi-industry-rule-catalog/memberHasComplianceFact
+    (:from :andi-industry-rule-catalog/AndiMemberOrganization)
+    (:to :andi-industry-rule-catalog/AndiComplianceFact)
+    (:foreign-key :andi-industry-rule-catalog/memberId))
+
+  (relation :andi-industry-rule-catalog/ruleHasRevision
+    (:from :andi-industry-rule-catalog/AndiRegulatoryRule)
+    (:to :andi-industry-rule-catalog/AndiRuleRevision)
+    (:foreign-key :andi-industry-rule-catalog/ruleId))
+
+  (relation :andi-industry-rule-catalog/memberClassifiedInSector
+    (:from :andi-industry-rule-catalog/AndiMemberOrganization)
+    (:to :andi-industry-rule-catalog/AndiSectorClassification)
+    (:foreign-key :andi-industry-rule-catalog/memberId))
+
+  (action :andi-industry-rule-catalog/publish-regulatory-rule
+    (:target :andi-industry-rule-catalog/AndiRegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new self-regulatory rule into the ANDI catalog and creates an initial audit ledger entry."))
+
+  (action :andi-industry-rule-catalog/record-compliance-fact
+    (:target :andi-industry-rule-catalog/AndiComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a compliance or non-compliance event against a member and rule, linking evidence and updating compliance status."))
+
+  (action :andi-industry-rule-catalog/approve-rule-revision
+    (:target :andi-industry-rule-catalog/AndiRuleRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally approves a draft rule revision, transitioning it to active status and logging the approval in the audit ledger."))
+
+  (action :andi-industry-rule-catalog/enroll-member-organization
+    (:target :andi-industry-rule-catalog/AndiMemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member organization in the ANDI catalog, assigns a membership tier, and links it to relevant sector classifications."))
+
+  (action :andi-industry-rule-catalog/seal-audit-ledger-entry
+    (:target :andi-industry-rule-catalog/AndiAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, computing and verifying the chain-of-custody hash for tamper detection."))
+
+)
