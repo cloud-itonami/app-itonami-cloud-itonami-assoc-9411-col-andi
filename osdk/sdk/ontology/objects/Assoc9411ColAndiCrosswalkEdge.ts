@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AndiRegulatoryRule } from './AndiRegulatoryRule.js';
-import type { AndiComplianceFact } from './AndiComplianceFact.js';
-import type { AndiSectorClassification } from './AndiSectorClassification.js';
+import type { Assoc9411ColAndiConceptNode } from './Assoc9411ColAndiConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AndiMemberOrganization {
+export namespace Assoc9411ColAndiCrosswalkEdge {
   export type PropertyKeys =
-    | 'complianceStatus'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'joinedDate'
-    | 'legalName'
-    | 'memberId'
-    | 'membershipTier'
-    | 'nitNumber'
-    | 'sectorCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRules: AndiRegulatoryRule.ObjectSet;
-    readonly complianceFacts: AndiComplianceFact.ObjectSet;
-    readonly sectorMembers: AndiSectorClassification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411ColAndiConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace AndiMemberOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'MappingRelation'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'TargetConceptCode'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NitNumber'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly nitNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectorCode'
-     */
-    readonly sectorCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,38 @@ export namespace AndiMemberOrganization {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AndiMemberOrganization, AndiMemberOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411ColAndiCrosswalkEdge,
+    Assoc9411ColAndiCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AndiMemberOrganization.Props = keyof AndiMemberOrganization.Props,
-  > = $Osdk.Instance<AndiMemberOrganization, OPTIONS, K>;
+    K extends keyof Assoc9411ColAndiCrosswalkEdge.Props = keyof Assoc9411ColAndiCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411ColAndiCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AndiMemberOrganization.Props = keyof AndiMemberOrganization.Props,
+    K extends keyof Assoc9411ColAndiCrosswalkEdge.Props = keyof Assoc9411ColAndiCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AndiMemberOrganization extends $ObjectTypeDefinition {
+export interface Assoc9411ColAndiCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AndiMemberOrganization';
-  primaryKeyApiName: 'memberId';
+  apiName: 'Assoc9411ColAndiCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AndiMemberOrganization.ObjectSet;
-    props: AndiMemberOrganization.Props;
-    linksType: AndiMemberOrganization.Links;
-    strictProps: AndiMemberOrganization.StrictProps;
-    requiredProps: 'memberId';
-    apiName: 'AndiMemberOrganization';
-    description: 'A business entity or association that holds membership in ANDI and is subject to its self-regulatory rules.';
-    displayName: 'ANDI Member Organization';
+    objectSet: Assoc9411ColAndiCrosswalkEdge.ObjectSet;
+    props: Assoc9411ColAndiCrosswalkEdge.Props;
+    linksType: Assoc9411ColAndiCrosswalkEdge.Links;
+    strictProps: Assoc9411ColAndiCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411ColAndiCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-COL-ANDI concepts to external registries.';
+    displayName: 'ASSOC-9411-COL-ANDI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +163,42 @@ export interface AndiMemberOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<AndiRegulatoryRule, true>;
-      complianceFacts: $ObjectMetadata.Link<AndiComplianceFact, true>;
-      sectorMembers: $ObjectMetadata.Link<AndiSectorClassification, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411ColAndiConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +220,33 @@ export interface AndiMemberOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'MappingRelation'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'OntologyVerificationState'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'TargetConceptCode'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NitNumber'
+       *   display name: 'TargetSchemeCode'
        */
-      nitNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectorCode'
-       */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +260,23 @@ export interface AndiMemberOrganization extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AndiMemberOrganization';
+    rid: 'ri.Assoc9411ColAndiCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AndiMemberOrganization = {
+export const Assoc9411ColAndiCrosswalkEdge = {
   type: 'object',
-  apiName: 'AndiMemberOrganization',
+  apiName: 'Assoc9411ColAndiCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AndiMemberOrganization',
+    rid: 'ri.Assoc9411ColAndiCrosswalkEdge',
   },
-} satisfies AndiMemberOrganization & { internalDoNotUseMetadata: { rid: string } } as AndiMemberOrganization;
+} satisfies Assoc9411ColAndiCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411ColAndiCrosswalkEdge;

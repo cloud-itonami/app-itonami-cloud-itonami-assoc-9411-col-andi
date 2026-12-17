@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace enrollMemberOrganization {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,38 +59,32 @@ export namespace enrollMemberOrganization {
       nullable: false;
       type: 'string';
     };
-    joinedDate: {
-      displayName: 'JoinedDate';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    legalName: {
-      displayName: 'LegalName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    memberId: {
-      displayName: 'MemberId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    membershipTier: {
-      displayName: 'MembershipTier';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    nitNumber: {
-      displayName: 'NitNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sectorCode: {
-      displayName: 'SectorCode';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +104,16 @@ export namespace enrollMemberOrganization {
   };
 
   /**
-   * Registers a new member organization in the ANDI catalog, assigns a membership tier, and links it to relevant sector classifications.
+   * Deterministically register a ASSOC-9411-COL-ANDI concept node from the official codebook.
    */
   export interface Params {
-    readonly complianceStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace enrollMemberOrganization {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly joinedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly legalName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly memberId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly membershipTier: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nitNumber: ActionParam.PrimitiveType<'string'>;
-
-    readonly sectorCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace enrollMemberOrganization {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new member organization in the ANDI catalog, assigns a membership tier, and links it to relevant sector classifications.
+     * Deterministically register a ASSOC-9411-COL-ANDI concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: enrollMemberOrganization.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<enrollMemberOrganization.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new member organization in the ANDI catalog, assigns a membership tier, and links it to relevant sector classifications.
+ * Deterministically register a ASSOC-9411-COL-ANDI concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [complianceStatus]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedDate]
- * @param {ActionParam.PrimitiveType<"string">} legalName
- * @param {ActionParam.PrimitiveType<"string">} memberId
- * @param {ActionParam.PrimitiveType<"string">} membershipTier
- * @param {ActionParam.PrimitiveType<"string">} nitNumber
- * @param {ActionParam.PrimitiveType<"string">} [sectorCode]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface enrollMemberOrganization extends ActionDefinition<enrollMemberOrganization.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'enrollMemberOrganization';
-    description: 'Registers a new member organization in the ANDI catalog, assigns a membership tier, and links it to relevant sector classifications.';
-    displayName: 'Enroll Member Organization';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ASSOC-9411-COL-ANDI concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      AndiMemberOrganization: {
+      Assoc9411ColAndiConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: enrollMemberOrganization.ParamsDefinition;
-    rid: 'ri.action.enroll-member-organization';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'enroll-member-organization';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: enrollMemberOrganization.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'enrollMemberOrganization';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'enroll-member-organization';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const enrollMemberOrganization: enrollMemberOrganization = {
-  apiName: 'enrollMemberOrganization',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'enroll-member-organization',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
