@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AndiMemberOrganization } from './AndiMemberOrganization.js';
+import type { Assoc9411ColAndiSchemeEntry } from './Assoc9411ColAndiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AndiSectorClassification {
+export namespace Assoc9411ColAndiReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isicCode'
-    | 'memberCount'
-    | 'memberId'
-    | 'parentSectorId'
-    | 'sectorId'
-    | 'sectorName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly classifiedMember: $SingleLinkAccessor<AndiMemberOrganization>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411ColAndiSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace AndiSectorClassification {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'ReceiptId'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'RootCid'
      */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentSectorId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly parentSectorId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorId'
+     *   display name: 'StorageBackend'
      */
-    readonly sectorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectorName'
-     */
-    readonly sectorName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace AndiSectorClassification {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AndiSectorClassification, AndiSectorClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411ColAndiReceipt, Assoc9411ColAndiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AndiSectorClassification.Props = keyof AndiSectorClassification.Props,
-  > = $Osdk.Instance<AndiSectorClassification, OPTIONS, K>;
+    K extends keyof Assoc9411ColAndiReceipt.Props = keyof Assoc9411ColAndiReceipt.Props,
+  > = $Osdk.Instance<Assoc9411ColAndiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AndiSectorClassification.Props = keyof AndiSectorClassification.Props,
+    K extends keyof Assoc9411ColAndiReceipt.Props = keyof Assoc9411ColAndiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AndiSectorClassification extends $ObjectTypeDefinition {
+export interface Assoc9411ColAndiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AndiSectorClassification';
-  primaryKeyApiName: 'sectorId';
+  apiName: 'Assoc9411ColAndiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AndiSectorClassification.ObjectSet;
-    props: AndiSectorClassification.Props;
-    linksType: AndiSectorClassification.Links;
-    strictProps: AndiSectorClassification.StrictProps;
-    requiredProps: 'sectorId';
-    apiName: 'AndiSectorClassification';
-    description: 'An ISIC-aligned sector classification used to categorize member organizations and group regulatory rules by industry.';
-    displayName: 'ANDI Sector Classification';
+    objectSet: Assoc9411ColAndiReceipt.ObjectSet;
+    props: Assoc9411ColAndiReceipt.Props;
+    linksType: Assoc9411ColAndiReceipt.Links;
+    strictProps: Assoc9411ColAndiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411ColAndiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-COL-ANDI.';
+    displayName: 'ASSOC-9411-COL-ANDI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface AndiSectorClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifiedMember: $ObjectMetadata.Link<AndiMemberOrganization, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411ColAndiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sectorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface AndiSectorClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'ReceiptId'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'RootCid'
        */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentSectorId'
+       *   display name: 'SchemeEntryId'
        */
-      parentSectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorId'
+       *   display name: 'StorageBackend'
        */
-      sectorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectorName'
-       */
-      sectorName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface AndiSectorClassification extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AndiSectorClassification';
+    rid: 'ri.Assoc9411ColAndiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'sectorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AndiSectorClassification = {
+export const Assoc9411ColAndiReceipt = {
   type: 'object',
-  apiName: 'AndiSectorClassification',
+  apiName: 'Assoc9411ColAndiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sectorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AndiSectorClassification',
+    rid: 'ri.Assoc9411ColAndiReceipt',
   },
-} satisfies AndiSectorClassification & { internalDoNotUseMetadata: { rid: string } } as AndiSectorClassification;
+} satisfies Assoc9411ColAndiReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411ColAndiReceipt;

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-col-andi" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.andiindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc9411colandi" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc9411ColAn" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ANDI Industry Self-Regulatory Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for tracking, auditing, and governing the self-regulatory rules and compliance facts published by ANDI (Asociación Nacional de Empresarios de Colombia) under ISIC 9411." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/andi-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-9411-COL-ANDI Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-9411-COL-ANDI: cloud-itonami-assoc-9411-col-andi" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc9411ColAndiToRepositoryAnchor",
+    "fromObject": "Assoc9411ColAndiSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc9411ColAndiToCanonicalParent",
+    "fromObject": "Assoc9411ColAndiSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-9411-col-andi-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AndiRegulatoryRule": "ruleId",
-  "AndiMemberOrganization": "memberId",
-  "AndiComplianceFact": "factId",
-  "AndiAuditLedgerEntry": "ledgerEntryId",
-  "AndiSectorClassification": "sectorId",
-  "AndiRuleRevision": "revisionId"
+  "Assoc9411ColAndiSchemeEntry": "schemeEntryId",
+  "Assoc9411ColAndiConceptNode": "conceptNodeId",
+  "Assoc9411ColAndiCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc9411ColAndiReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "publish-regulatory-rule": {
-    "objectType": "AndiRegulatoryRule",
-    "primaryKey": "ruleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc9411ColAndiSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-compliance-fact": {
-    "objectType": "AndiComplianceFact",
-    "primaryKey": "factId"
+  "register-concept-node": {
+    "objectType": "Assoc9411ColAndiConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-rule-revision": {
-    "objectType": "AndiRuleRevision",
-    "primaryKey": "revisionId"
-  },
-  "enroll-member-organization": {
-    "objectType": "AndiMemberOrganization",
-    "primaryKey": "memberId"
-  },
-  "seal-audit-ledger-entry": {
-    "objectType": "AndiAuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc9411ColAndiCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
